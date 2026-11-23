@@ -233,11 +233,13 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
         <TodayPage
           items={items}
           username={username}
+          token={token}
           choosePhoto={choosePhoto}
           openWardrobe={() => {
             setActivePage("wardrobe");
             setTimeout(() => scrollToWardrobe(), 20);
           }}
+          openPlanner={() => setActivePage("planner")}
         />
       )}
 
@@ -279,7 +281,11 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
       )}
       {activePage === "planner" && <PlannerPage items={items} />}
       {activePage === "settings" && (
-        <SettingsPage username={username} onUsernameChange={onUsernameChange} />
+        <SettingsPage
+          token={token}
+          username={username}
+          onUsernameChange={onUsernameChange}
+        />
       )}
       <input
         ref={inputRef}

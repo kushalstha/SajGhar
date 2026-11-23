@@ -28,3 +28,15 @@ class WardrobeItem(Base):
     image_path = Column(String(500), nullable=False)
     process_time = Column(Float)
     created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class UserLocation(Base):
+    __tablename__ = "user_locations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False, index=True)
+    country_code = Column(String(2), nullable=False)
+    country = Column(String(80), nullable=False)
+    city = Column(String(100), nullable=False)
+    lat = Column(Float, nullable=False)
+    lon = Column(Float, nullable=False)

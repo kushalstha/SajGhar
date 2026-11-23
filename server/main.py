@@ -15,6 +15,8 @@ from rembg import new_session, remove
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
+from weather import WeatherError, get_weather
+
 import models
 from auth import (
     create_access_token,
@@ -64,6 +66,15 @@ class Credentials(BaseModel):
         if len(v.encode()) > 72:  # bcrypt's hard limit
             raise ValueError("Password too long")
         return v
+
+
+DEFAULT_LOCATION = {
+    "country_code": "NP",
+    "country": "Nepal",
+    "city": "Kathmandu",
+    "lat": 27.7172,
+    "lon": 85.3240,
+}
 
 
 def item_to_dict(item: models.WardrobeItem) -> dict:
@@ -209,3 +220,41 @@ def delete_item(
     db.delete(item)
     db.commit()
     return Response(status_code=204)
+
+# ---------- Location and weather (protected) ----------
+@app.get("/settings/location")
+def get_location(
+    db: Session = Depends(get_db),
+    user: models.User = Depends(get_current_user),
+):
+    return DEFAULT_LOCATION
+
+
+@app.put("/settings/location")
+def save_location(
+    db: Session = Depends(get_db),
+    user: models.User = Depends(get_current_user),
+):
+    return DEFAULT_LOCATION
+
+
+@app.get("/weather")
+async def weather(
+    db: Session = Depends(get_db),
+    user: models.User = Depends(get_current_user),
+):
+    try:
+        weather_data = await get_weather(
+            DEFAULT_LOCATION["lat"],
+            DEFAULT_LOCATION["lon"],
+        )
+    except WeatherError as error:
+        raise HTTPException(status_code=502, detail=str(error))
+
+    return {
+        **weather_data,
+        "location": {
+            "city": DEFAULT_LOCATION["city"],
+            "country": DEFAULT_LOCATION["country"],
+        },
+    }

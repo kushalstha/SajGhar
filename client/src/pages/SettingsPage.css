@@ -198,6 +198,17 @@
   color: #17362d;
 }
 
+.settings-save-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.settings-field small {
+  color: #69766d;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
 .settings-single-card {
   max-width: 620px;
 }

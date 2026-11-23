@@ -255,6 +255,19 @@
   font-weight: 400;
 }
 
+.today-weather .wx-place {
+  color: #65776e;
+  font-size: 12px;
+  text-align: right;
+}
+
+.today-weather .wx-temp {
+  color: #17362d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1;
+}
+
 .today-main-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(220px, 0.7fr);

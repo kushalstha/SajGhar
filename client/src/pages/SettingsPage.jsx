@@ -2,8 +2,6 @@ import { useState } from "react";
 import "./SettingsPage.css";
 
 const defaultSettings = {
-  country: "Nepal",
-  city: "Kathmandu",
   liveWeather: true,
   sevenDayForecast: true,
   morningReminder: false,
@@ -31,29 +29,41 @@ function readSettings() {
   }
 }
 
-export default function SettingsPage({ username, onUsernameChange }) {
+export default function SettingsPage({ token, username, onUsernameChange }) {
   const [activeTab, setActiveTab] = useState("location");
   const [settings, setSettings] = useState(readSettings);
   const [displayName, setDisplayName] = useState(username || "");
   const [message, setMessage] = useState("");
+  const [messageError, setMessageError] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const updateSetting = (key, value) => {
     setSettings((currentSettings) => ({ ...currentSettings, [key]: value }));
     setMessage("");
+    setMessageError(false);
   };
 
-  const saveChanges = () => {
+  const saveChanges = async () => {
     if (activeTab === "profile" && !displayName.trim()) {
       setMessage("Please enter a name before saving.");
+      setMessageError(true);
       return;
     }
 
+    setSaving(true);
+    let savedSettings = settings;
     try {
-      localStorage.setItem("sajghar-settings", JSON.stringify(settings));
+      localStorage.setItem("sajghar-settings", JSON.stringify(savedSettings));
       if (activeTab === "profile") onUsernameChange(displayName.trim());
-      setMessage("Your changes have been saved.");
-    } catch {
-      setMessage("Your changes could not be saved. Please try again.");
+      setMessage(
+        "Your changes have been saved."
+      );
+      setMessageError(false);
+    } catch (error) {
+      setMessage(error.message || "Your changes could not be saved.");
+      setMessageError(true);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -63,38 +73,13 @@ export default function SettingsPage({ username, onUsernameChange }) {
         <p className="settings-kicker">LOCATION &amp; WEATHER</p>
         <h2>Local recommendations</h2>
         <p className="settings-description">
-          SajGhar uses this location to adapt your outfit suggestions to current
-          conditions.
+          Weather recommendations use the fixed Kathmandu location.
         </p>
-
-        <label className="settings-field">
-          <span>Country</span>
-          <select
-            value={settings.country}
-            onChange={(event) => updateSetting("country", event.target.value)}
-          >
-            <option>Nepal</option>
-            <option>India</option>
-            <option>United States</option>
-            <option>United Kingdom</option>
-          </select>
-        </label>
-
-        <label className="settings-field">
-          <span>City</span>
-          <input
-            type="text"
-            value={settings.city}
-            maxLength={80}
-            onChange={(event) => updateSetting("city", event.target.value)}
-            placeholder="Enter your city"
-          />
-        </label>
 
         <div className="settings-location-summary">
           <span className="settings-kicker">SELECTED LOCATION</span>
-          <strong>{settings.city.trim() || "Your city"} · 18°</strong>
-          <small>Weather connection pending</small>
+          <strong>Kathmandu, Nepal</strong>
+          <small>Dashboard weather always uses this location.</small>
         </div>
       </section>
 
@@ -134,8 +119,12 @@ export default function SettingsPage({ username, onUsernameChange }) {
           </label>
         </div>
         <div className="settings-card-actions">
-          <button className="settings-save-button" onClick={saveChanges}>
-            Save changes
+          <button
+            className="settings-save-button"
+            onClick={saveChanges}
+            disabled={saving}
+          >
+            {saving ? "Saving…" : "Save changes"}
           </button>
         </div>
       </section>
@@ -163,8 +152,8 @@ export default function SettingsPage({ username, onUsernameChange }) {
         />
       </label>
       <div className="settings-card-actions">
-        <button className="settings-save-button" onClick={saveChanges}>
-          Save changes
+        <button className="settings-save-button" onClick={saveChanges} disabled={saving}>
+          {saving ? "Saving…" : "Save changes"}
         </button>
       </div>
     </section>
@@ -288,11 +277,7 @@ export default function SettingsPage({ username, onUsernameChange }) {
         {tabContent()}
         {message && (
           <p
-            className={`settings-message ${
-              message.includes("could not") || message.includes("Please")
-                ? "error"
-                : ""
-            }`}
+            className={`settings-message ${messageError ? "error" : ""}`}
             role="status"
           >
             {message}

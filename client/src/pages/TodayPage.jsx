@@ -1,4 +1,7 @@
 import { API } from "../config.js";
+import WeatherBadge from "../WeatherBadge.jsx";
+import WeekForecast from "../WeatherForecast.jsx";
+import useWeather from "../useWeather.js";
 
 function getGreeting(hour) {
   if (hour < 12) return "Good morning";
@@ -14,7 +17,15 @@ function formatDate(date) {
   }).format(date);
 }
 
-export default function TodayPage({ items, username, choosePhoto, openWardrobe }) {
+export default function TodayPage({
+  items,
+  username,
+  token,
+  choosePhoto,
+  openWardrobe,
+  openPlanner,
+}) {
+  const { weather, error: weatherError } = useWeather(token);
   const displayName = username
     ? username.charAt(0).toUpperCase() + username.slice(1)
     : "there";
@@ -33,8 +44,7 @@ export default function TodayPage({ items, username, choosePhoto, openWardrobe }
           </div>
 
           <div className="today-weather">
-            <span>Kathmandu · Partly cloudy</span>
-            <strong>18°</strong>
+            <WeatherBadge weather={weather} error={weatherError} />
           </div>
         </header>
 
@@ -140,30 +150,11 @@ export default function TodayPage({ items, username, choosePhoto, openWardrobe }
             </div>
           </section>
 
-          <aside className="today-plan-card">
-            <p className="today-kicker">Plan ahead</p>
-            <div className="today-summary-heading">
-              <h3>Your week</h3>
-              <button type="button" onClick={openWardrobe}>
-                Open planner <span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div className="today-week-grid">
-              {[
-                { day: "Tue", temp: "18°", active: true },
-                { day: "Wed", temp: "20°" },
-                { day: "Thu", temp: "16°" },
-                { day: "Fri", temp: "19°" },
-                { day: "Sat", temp: "21°" },
-              ].map((item) => (
-                <div className={`today-week-day ${item.active ? "active" : ""}`} key={item.day}>
-                  <span>{item.day}</span>
-                  <strong>{item.temp}</strong>
-                  <small>{item.active ? "●" : "◌"}</small>
-                </div>
-              ))}
-            </div>
-          </aside>
+          <WeekForecast
+            weather={weather}
+            error={weatherError}
+            onOpenPlanner={openPlanner}
+          />
         </div>
       </section>
     </main>
