@@ -92,6 +92,9 @@ export default function Landing({ onStart }) {
         <button className="nav-cta" onClick={onStart}>
           Try SajGhar <ArrowIcon />
         </button>
+        <a className="google-login" href="http://localhost:8000/auth/google/login">
+          Continue with Google
+        </a>
       </header>
 
       <section className="hero" id="top">

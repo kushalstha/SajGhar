@@ -120,6 +120,7 @@
   color: #17362c;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 13px;
+  object-fit: cover;
 }
 
 .dashboard-profile-name {

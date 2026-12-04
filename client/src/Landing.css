@@ -107,6 +107,26 @@ footer .brand img {
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
+.google-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #183128;
+  color: #f4f1ea;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.google-login:hover,
+.google-login:focus-visible {
+  background: #f97316;
+}
+
 .nav-cta:hover,
 .mirror-copy button:hover {
   transform: translateY(-1px);
@@ -672,6 +692,12 @@ footer .brand-name {
     min-height: 38px;
     padding: 0 14px;
     font-size: 12px;
+  }
+
+  .google-login {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 11px;
   }
 
   .hero {

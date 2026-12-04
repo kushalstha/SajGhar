@@ -25,7 +25,7 @@ export default function TodayPage({
   openWardrobe,
   openPlanner,
 }) {
-  const { weather, error: weatherError } = useWeather(token);
+  const { weather, error: weatherError } = useWeather();
   const displayName = username
     ? username.charAt(0).toUpperCase() + username.slice(1)
     : "there";

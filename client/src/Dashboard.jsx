@@ -9,7 +9,7 @@ import SettingsPage from "./pages/SettingsPage.jsx";
 import logo from "./assets/logo.png";
 import "./Dashboard.css";
 
-export default function Dashboard({ token, username, onLogout, onUsernameChange }) {
+export default function Dashboard({ token, username, profile, onLogout, onUsernameChange }) {
   const inputRef = useRef(null);
   const wardrobeRef = useRef(null);
   const [activePage, setActivePage] = useState("today");
@@ -23,6 +23,7 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
   const [items, setItems] = useState([]);
 
   const loadItems = useCallback(async () => {
+    if (!token) return;
     try {
       const response = await fetch(`${API}/items`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -39,6 +40,7 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
   }, [onLogout, token]);
 
   useEffect(() => {
+    if (!token) return undefined;
     let cancelled = false;
     fetch(`${API}/items`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -150,10 +152,11 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
     }
   };
 
-  const displayName = username
-    ? username.charAt(0).toUpperCase() + username.slice(1)
+  const profileName = profile?.name || username;
+  const displayName = profileName
+    ? profileName.charAt(0).toUpperCase() + profileName.slice(1)
     : "there";
-  const initials = username.slice(0, 2).toUpperCase() || "SG";
+  const initials = profileName.slice(0, 2).toUpperCase() || "SG";
 
   return (
     <div className="dashboard-shell">
@@ -217,7 +220,11 @@ export default function Dashboard({ token, username, onLogout, onUsernameChange 
             onClick={() => setActivePage("settings")}
             aria-label="Open settings"
           >
-            <span className="dashboard-avatar">{initials}</span>
+            {profile?.picture ? (
+              <img className="dashboard-avatar" src={profile.picture} alt="" />
+            ) : (
+              <span className="dashboard-avatar">{initials}</span>
+            )}
             <span className="dashboard-profile-name">
               <strong>{displayName}</strong>
               <span>View profile</span>

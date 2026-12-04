@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { API } from "./config.js";
 
-export default function useWeather(token) {
+export default function useWeather() {
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`${API}/weather`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API}/weather`, { credentials: "include" })
       .then(async (res) => {
         if (!res.ok) {
           const body = await res.json().catch(() => null);
@@ -24,7 +24,7 @@ export default function useWeather(token) {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, []);
 
   return { weather, error };
 }
