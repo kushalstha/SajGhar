@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./SettingsPage.css";
+import "../styles/pages/SettingsPage.css";
 
 const defaultSettings = {
   liveWeather: true,

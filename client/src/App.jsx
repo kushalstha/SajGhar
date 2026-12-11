@@ -20,6 +20,10 @@ export default function App() {
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
         if (cancelled || !data) return;
+        if (data.access_token && data.access_token !== token) {
+          localStorage.setItem("token", data.access_token);
+          setToken(data.access_token);
+        }
         setProfile(data);
         setUsername(data.name || "");
         if (!token) setScreen("dashboard");

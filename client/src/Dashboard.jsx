@@ -7,7 +7,8 @@ import ArMirrorPage from "./pages/ArMirrorPage.jsx";
 import PlannerPage from "./pages/PlannerPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import logo from "./assets/logo.png";
-import "./Dashboard.css";
+import "./styles/Dashboard.css";
+import "./styles/dashboard-theme.css";
 
 export default function Dashboard({ token, username, profile, onLogout, onUsernameChange }) {
   const inputRef = useRef(null);

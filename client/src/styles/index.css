@@ -1,14 +1,14 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f6f6f5;
-  --text: #111111;
-  --muted: #8a8a8a;
-  --line: #e8e8e6;
-  --danger: #c0392b;
-  --ink: #292b24;
-  --ink-soft: #77786e;
-  --white: #ffffff;
-  --paper-deep: #f0efe9;
+  --bg: #0c110e;
+  --surface: #151d18;
+  --text: #e8e8dc;
+  --muted: #a4ada3;
+  --line: rgba(232, 232, 220, 0.16);
+  --danger: #f0a69a;
+  --ink: #e8e8dc;
+  --ink-soft: #a4ada3;
+  --white: #151d18;
+  --paper-deep: #1b251f;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -22,6 +22,7 @@
 body {
   margin: 0;
   background: var(--bg);
+  color: var(--text);
 }
 
 .app {

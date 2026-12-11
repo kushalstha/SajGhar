@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { API } from "../config.js";
-import "./ArMirrorPage.css";
+import "../styles/pages/ArMirrorPage.css";
 
 export default function ArMirrorPage({ items, openWardrobe }) {
   const [selectedItemId, setSelectedItemId] = useState(null);

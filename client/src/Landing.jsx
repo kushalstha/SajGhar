@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Landing.css";
+import "./styles/Landing.css";
 
 const garments = [
   { name: "Cloud shirt", type: "shirt" },

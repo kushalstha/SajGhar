@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { API } from "../config.js";
-import "./OutfitStudio.css";
+import "../styles/pages/OutfitStudio.css";
 
 const briefFields = [
   {

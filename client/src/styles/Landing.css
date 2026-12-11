@@ -812,3 +812,187 @@ footer .brand-name {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Deep green and lime palette shared with the wardrobe workspace. */
+.site-header {
+  border-color: rgba(232, 232, 220, 0.14);
+  background: rgba(12, 17, 14, 0.88);
+}
+
+.site-header .brand,
+footer .brand,
+.brand-name,
+footer .brand-name {
+  color: #e8e8dc;
+}
+
+.site-header .brand img,
+footer .brand img {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(48%) saturate(626%) hue-rotate(27deg) brightness(104%);
+}
+
+.brand-name i {
+  color: #baf044;
+}
+
+.site-header nav a,
+footer {
+  color: #a4ada3;
+}
+
+.site-header nav a:hover {
+  color: #e8e8dc;
+}
+
+.nav-cta,
+.google-login,
+.mirror-copy button {
+  background: #baf044;
+  color: #172018;
+}
+
+.google-login:hover,
+.google-login:focus-visible,
+.nav-cta:hover,
+.mirror-copy button:hover {
+  background: #d0fb78;
+  color: #172018;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 75% 65%, rgba(52, 73, 56, 0.35), transparent 40%),
+    #0c110e;
+}
+
+.hero h1,
+.section-heading h2,
+.mirror-copy h2 {
+  color: #e8e8dc;
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.mirror-copy h2 em {
+  color: #baf044;
+}
+
+.eyebrow-row,
+.hero-copy,
+.steps p,
+.mirror-copy > p:not(.kicker) {
+  color: #a4ada3;
+}
+
+.hero-visual {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(174, 193, 157, 0.12), transparent 58%),
+    linear-gradient(180deg, #1d2922 0%, #131b16 100%);
+}
+
+.rack-rail {
+  background: linear-gradient(180deg, #bdb7a5 0%, #8f8b7b 58%, #6a6b60 100%);
+}
+
+.rack-rail::after {
+  background: #8f8b7b;
+}
+
+.garment .hanger-hook,
+.garment .hanger {
+  stroke: #b6b29f;
+}
+
+.garment > span,
+.weather-card {
+  background: #17211a;
+  color: #e8e8dc;
+}
+
+.weather-card span,
+.weather-card p {
+  color: #a4ada3;
+}
+
+.weather-card p {
+  border-color: rgba(232, 232, 220, 0.2);
+}
+
+.weather-card strong {
+  color: #baf044;
+}
+
+.process {
+  background: #0c110e;
+}
+
+.steps article {
+  border-color: rgba(232, 232, 220, 0.2);
+}
+
+.steps article > span,
+.kicker {
+  color: #baf044;
+}
+
+.steps h3 {
+  color: #e8e8dc;
+}
+
+.mirror-section {
+  background: #151d18;
+}
+
+footer {
+  border-top: 1px solid rgba(232, 232, 220, 0.14);
+  background: #0c110e;
+}
+
+.auth-modal {
+  border-color: rgba(232, 232, 220, 0.14);
+  background: #151d18;
+}
+
+.auth-modal-close,
+.auth-modal-copy,
+.auth-modal-switch {
+  color: #a4ada3;
+}
+
+.auth-modal-close:hover {
+  background: #1b251f;
+  color: #e8e8dc;
+}
+
+.auth-modal-kicker,
+.auth-modal-link {
+  color: #baf044;
+}
+
+.auth-modal-title {
+  color: #e8e8dc;
+}
+
+.auth-modal-field {
+  border-color: rgba(232, 232, 220, 0.18);
+  background: #0c110e;
+  color: #e8e8dc;
+}
+
+.auth-modal-field:focus {
+  border-color: #baf044;
+  box-shadow: 0 0 0 3px rgba(186, 240, 68, 0.12);
+}
+
+.auth-modal-submit {
+  background: #baf044;
+  color: #172018;
+}
+
+.auth-modal-submit:hover:not(:disabled) {
+  background: #d0fb78;
+}
+
+.auth-modal-error {
+  color: #f0a69a;
+}

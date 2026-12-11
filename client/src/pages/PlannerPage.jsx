@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./PlannerPage.css";
+import "../styles/pages/PlannerPage.css";
 
 const weekDays = [
   { day: "Monday", temperature: "20°", occasion: "Client meeting", color: "sand" },
